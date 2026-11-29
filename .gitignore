@@ -1,0 +1,5 @@
+# Datasets: download separately, links are in the notebook markdown
+*.npy
+*.csv
+*.zip
+5. Others/test.jpg
