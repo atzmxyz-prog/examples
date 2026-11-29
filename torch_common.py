@@ -55,7 +55,8 @@ class NumpyImageDataset(Dataset):
     """
 
     def __init__(self, x, y, task="classification", transform=None, normalize=False):
-        x = torch.as_tensor(np.asarray(x))
+        # np.rot90/transpose produce negative strides; torch.as_tensor rejects them.
+        x = torch.as_tensor(np.ascontiguousarray(np.asarray(x)))
         if x.ndim == 3:                                  # (N,H,W)
             x = x.unsqueeze(1)
         elif x.ndim == 4:                                # (N,H,W,C)
@@ -66,7 +67,7 @@ class NumpyImageDataset(Dataset):
         if normalize:
             self.x = self.x / 255.0
 
-        y = torch.as_tensor(np.asarray(y))
+        y = torch.as_tensor(np.ascontiguousarray(np.asarray(y)))
         if task == "classification":
             if y.ndim == 2 and y.size(1) > 1:
                 y = y.argmax(1)
